@@ -89,8 +89,14 @@
     История изменений — в коммитах GitHub.
   </footer>
 
-  <script src="js/model.js?v=6"></script>
-  <script src="js/seed-data.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+  <script>
+    // Личный seed подключается только локально: в репозитории его нет,
+    // на Pages не подключаем — иначе в консоли шум 404.
+    if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+      document.write('<script src="js/seed-data.js"><\/script>');
+    }
+  </script>
   <script src="js/demo-data.js?v=1"></script>
   <script src="js/storage.js"></script>
   <script src="js/calendar.js"></script>
