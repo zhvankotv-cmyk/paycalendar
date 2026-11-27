@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#btnAdjustIncome").addEventListener("click", adjustIncomeToBalance);
 
   $("#btnDemo").addEventListener("click", () => {
-    if (!window.PC_SEED) { syncStatus("Демо-данные не загружены (нет js/seed-data.js)", true); return; }
-    if (!confirm("Заменить все данные на демо-набор из Excel (Лист3)? Текущие записи будут потеряны.")) return;
+    if (!window.PC_SEED) { syncStatus("Демо-данные не загружены (нет js/seed-data.js или js/demo-data.js)", true); return; }
+    if (!confirm("Заменить все данные на демонстрационный набор (вымышленные цифры)? Текущие записи будут потеряны.")) return;
     DATA = normalizeData(window.PC_SEED);
     saveLocal(DATA);
     renderAll();
