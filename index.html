@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Платёжный календарь</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Платёжный календарь</h1>
+
+    <div class="toolbar">
+      <label>Месяц: <input type="month" id="month"></label>
+      <label>Начальный остаток: <input type="number" id="startBalance" step="1"></label>
+      <label title="Суммы уже совершённых платежей в этом периоде (аналог G2 спецификации). Уменьшает все остатки.">Уплачено в периоде: <input type="number" id="paidPeriod" step="1"></label>
+      <button id="btnAdd" class="btn btn-primary">+ Добавить платёж</button>
+    </div>
+
+    <div class="toolbar">
+      <button id="btnSyncSave" class="btn">⬆ Сохранить в GitHub</button>
+      <button id="btnSyncLoad" class="btn">⬇ Загрузить из GitHub</button>
+      <button id="btnExportJson" class="btn">JSON</button>
+      <button id="btnExportCsv" class="btn">CSV</button>
+      <button id="btnImport" class="btn">Импорт JSON</button>
+      <button id="btnDemo" class="btn btn-soft" title="Заменить все данные на демо-набор из Excel (Лист3)">Демо-данные</button>
+      <button id="btnIcs" class="btn" title="Файл .ics для импорта в Google/Apple/Yandex Календарь">→ Google календарь</button>
+      <input type="file" id="fileImport" accept=".json,.csv,text/csv" hidden>
+      <span id="syncStatus" class="sync-status"></span>
+    </div>
+
+    <details id="syncPanel" class="sync-panel">
+      <summary>Настройки синхронизации (репозиторий, токен)</summary>
+      <div class="sync-grid">
+        <label>Владелец (owner) <input id="syncOwner" type="text" placeholder="github-логин"></label>
+        <label>Репозиторий с данными <input id="syncRepo" type="text" placeholder="paycalendar-data"></label>
+        <label>Файл <input id="syncPath" type="text" value="payments.json"></label>
+        <label>Ветка (пусто = default) <input id="syncBranch" type="text" placeholder="main"></label>
+        <label class="full">Токен (fine-grained, права Contents: Read+Write)
+          <input id="syncToken" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+        <label class="check"><input id="syncAuto" type="checkbox"> Сохранять в GitHub автоматически</label>
+      </div>
+      <p class="muted">Токен хранится только в этом браузере (localStorage) и отправляется
+        только на api.github.com. В код репозитория он не попадает.</p>
+    </details>
+  </header>
+
+  <main>
+    <section id="totals" class="cards"></section>
+
+    <section class="block">
+      <h2>Кредиты и платежи</h2>
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th>#</th><th>Банк / карта</th><th>Общий долг</th><th>Дата грейса</th>
+              <th>Сумма к оплате</th><th>Дата платежа</th><th>Статус</th>
+              <th title="Одинаковый ежемесячный платёж: при возврате в «Ожидается» сумма и дата (+1 месяц) проставятся автоматически">Повтор</th>
+              <th>Комментарий</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Доходы <span class="muted">— дата необязательна: без неё доход учитывается до первого платежа периода</span></h2>
+      <div id="incomes"></div>
+      <button id="btnAddIncome" class="btn">+ Добавить доход</button>
+      <button id="btnAdjustIncome" class="btn" title="Введите целевой свободный остаток — приложение добавит/обновит доход «Корректировка» на разницу">Подогнать доход под остаток</button>
+    </section>
+
+    <div class="two-col">
+      <section class="block">
+        <h2>Очерёдность платежей</h2>
+        <div id="queue"></div>
+      </section>
+      <section class="block">
+        <h2>Календарь месяца</h2>
+        <div id="calendar"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot muted">
+    Данные хранятся локально в браузере и (по желанию) в вашем приватном GitHub-репозитории.
+    История изменений — в коммитах GitHub.
+  </footer>
+
+  <script src="js/model.js?v=6"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>

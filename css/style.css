@@ -1,0 +1,215 @@
+/* Платёжный календарь */
+
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d7dce3;
+  --accent: #2563eb;
+  --accent-soft: #e8effd;
+  --ok: #16a34a;
+  --ok-soft: #e7f6ec;
+  --bad: #dc2626;
+  --bad-soft: #fdeaea;
+  --warn-soft: #fff4d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+}
+
+.topbar h1 { margin: 0 0 10px; font-size: 22px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.toolbar label { display: flex; gap: 6px; align-items: center; color: var(--muted); }
+
+input, select {
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  background: #fff;
+  color: var(--text);
+}
+input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+input.invalid { border-color: var(--bad); background: var(--bad-soft); }
+input[type="number"] { text-align: right; }
+
+.btn {
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { background: #f0f3f8; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-soft { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+.btn-soft:hover { background: #dbe7fb; }
+
+.btn-del {
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--bad);
+  cursor: pointer;
+}
+.btn-del:hover { background: var(--bad-soft); }
+
+.sync-status { font-size: 13px; color: var(--muted); }
+.sync-status.error { color: var(--bad); font-weight: 600; }
+
+.sync-panel {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: #fafbfd;
+}
+.sync-panel summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.sync-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.sync-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.sync-grid label.full { grid-column: 1 / -1; }
+.sync-grid label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
+
+main { padding: 16px 18px 30px; max-width: 1250px; margin: 0 auto; }
+
+/* Карточки итогов */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 15px;
+}
+.card-top { font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+.card-bot { font-size: 17px; font-weight: 700; white-space: pre-line; }
+.card-ok { border-color: var(--ok); background: var(--ok-soft); }
+.card-bad { border-color: var(--bad); background: var(--bad-soft); }
+
+/* Блоки */
+.block {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.block h2 { margin: 0 0 12px; font-size: 17px; }
+
+/* Слева — очерёдность, справа — календарь месяца (закреплено, не auto-fit) */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 18px;
+}
+@media (max-width: 860px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+/* Таблица */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+th { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+td input, td select { width: 100%; min-width: 90px; }
+td.col-order { color: var(--muted); font-weight: 700; }
+td input[type="number"] { min-width: 110px; }
+td input[type="date"] { min-width: 130px; }
+
+.row-paid { background: var(--ok-soft); }
+
+/* Очередь */
+.queue-list { margin: 0; padding-left: 22px; }
+.queue-list li { padding: 7px 10px; border-radius: 8px; margin-bottom: 4px; }
+.queue-list li.deficit { background: var(--bad-soft); }
+.q-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.q-sum { font-variant-numeric: tabular-nums; }
+.q-sub { font-size: 13px; color: var(--muted); }
+.queue-list li.deficit .q-sub { color: var(--bad); font-weight: 600; }
+
+/* Календарь */
+.cal-head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-cell {
+  min-height: 74px;
+  background: #fafbfd;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 5px;
+  font-size: 12px;
+  overflow: hidden;
+}
+.cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cal-day { font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.cal-income { color: var(--ok); font-weight: 600; }
+.cal-payment { color: var(--bad); background: var(--bad-soft); border-radius: 4px; padding: 1px 4px; margin: 2px 0; font-weight: 600; }
+.cal-payment.deficit { background: var(--bad); color: #fff; }
+.cal-payment.paid { background: #edf0f4; color: var(--muted); text-decoration: line-through; }
+.cal-remainder { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.cal-remainder.deficit { color: var(--bad); font-weight: 700; }
+
+/* Доходы */
+.income-row { display: flex; gap: 8px; margin-bottom: 6px; }
+.income-row input[name] { flex: 0 0 auto; }
+.income-row input[type="text"] { flex: 2 1 auto; }
+.income-row input[type="number"] { flex: 1 1 auto; text-align: right; }
+.income-row input[type="date"] { flex: 1 1 auto; }
+#btnAddIncome { margin-top: 4px; }
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.foot { text-align: center; padding: 12px; }
+
+@media (max-width: 720px) {
+  .sync-grid { grid-template-columns: 1fr; }
+  .toolbar { gap: 6px; }
+  .card-bot { font-size: 15px; }
+}

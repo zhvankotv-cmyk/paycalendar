@@ -1,0 +1,23 @@
+# --- Личные данные (в репозиторий не попадают) ---
+data/payments.json
+js/seed-data.js
+*.xlsm
+~$*
+data/.local/
+*.xlsx
+*.csv
+ПлатежныйКалендарь_Лист3.json
+ПлатежныйКалендарь_Лист3.csv
+Отчет_Очередность_платежей.md
+ПлатежныйКалендарь_Данные.xlsm
+
+# --- Секреты ---
+.env
+.env.*
+*token*
+*secret*
+credentials*
+
+# --- Системные ---
+.DS_Store
+Thumbs.db
